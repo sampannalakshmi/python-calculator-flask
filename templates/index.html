@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101426">
+  <title>Nova Calculator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">N</div>
+      <div><p class="eyebrow">PYTHON • FLASK • SQLITE</p><h1>Nova <span>Calculator</span></h1></div>
+      <div class="status"><i></i> Ready</div>
+    </header>
+
+    <section class="workspace">
+      <section class="calculator panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">QUICK COMPUTE</p><h2>Calculator</h2></div>
+          <button class="icon-button" id="clearAll" aria-label="Clear calculator">AC</button>
+        </div>
+        <div class="display">
+          <div class="expression" id="expression" aria-label="Expression">0</div>
+          <div class="result" id="result" aria-live="polite">0</div>
+        </div>
+        <div class="keypad" id="keypad">
+          <button class="key utility" data-action="clear">C</button>
+          <button class="key utility" data-action="backspace">⌫</button>
+          <button class="key operator" data-value="%">%</button>
+          <button class="key operator" data-value="/">÷</button>
+
+          <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key operator" data-value="*">×</button>
+          <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key operator" data-value="-">−</button>
+          <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key operator" data-value="+">+</button>
+          <button class="key utility" data-value="(">(</button><button class="key" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key equals" data-action="equals">=</button>
+        </div>
+        <p class="hint">Tip: You can also use your keyboard.</p>
+      </section>
+
+      <aside class="history panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR RECENT WORK</p><h2>History</h2></div>
+          <button class="text-button" id="clearHistory">Clear all</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="empty-state"><div class="empty-icon">↗</div><p>No calculations yet</p><span>Your results will appear here.</span></div>
+        </div>
+        <div class="storage-note"><span class="database-icon">▤</span><span>Saved securely in your local SQLite database.</span></div>
+      </aside>
+    </section>
+    <footer>Built with Python, Flask & SQLite <span>•</span> Made for clear thinking</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
